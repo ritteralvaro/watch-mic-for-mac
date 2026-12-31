@@ -1,0 +1,8 @@
+build/
+gravacoes/
+xcuserdata/
+.DS_Store
+.ajustes
+.chave
+.relogio
+Relogio/Config.swift

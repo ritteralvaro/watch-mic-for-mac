@@ -1,0 +1,332 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DCAD745F4D579DF2ACCF502 /* Envio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52671759292F5672CFDCED34 /* Envio.swift */; };
+		0E7D48AA1175F2D22F240E47 /* Microfone.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20065E73BB4E6EFDFAA8DBC /* Microfone.swift */; };
+		385B01144BCE9F2635AD2B58 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D7F4F5FE704CF0570E5E1E86 /* Assets.xcassets */; };
+		6A6E913DA8677F844455ED9C /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3411E0D7C604E2ECE71C76 /* Config.swift */; };
+		864A4C0D49D730E7D254502E /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0CE11127F1272E652635C10 /* App.swift */; };
+		8CBE62DE6DCA56D01F1D5D67 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 81350ED9E59F94C615732F51 /* InfoPlist.strings */; };
+		8E094F0FC769603984C9FDDA /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 03CC14BF52FDA2BC77CDF296 /* Localizable.strings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		3897DD393A84B0738CEE29F8 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/Localizable.strings; sourceTree = "<group>"; };
+		3DB01CAE7E0507FD0FEA752C /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		52671759292F5672CFDCED34 /* Envio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Envio.swift; sourceTree = "<group>"; };
+		5C3323AD1DE025437E9BA0B0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5D3411E0D7C604E2ECE71C76 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		81350ED9E59F94C615732F51 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = pt.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B0CE11127F1272E652635C10 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		B20065E73BB4E6EFDFAA8DBC /* Microfone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Microfone.swift; sourceTree = "<group>"; };
+		D7F4F5FE704CF0570E5E1E86 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FFE0C906D77162E75588A0D6 /* MicRelogio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MicRelogio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		5AD31B364A8EFF4E82621973 /* Relogio */ = {
+			isa = PBXGroup;
+			children = (
+				B0CE11127F1272E652635C10 /* App.swift */,
+				D7F4F5FE704CF0570E5E1E86 /* Assets.xcassets */,
+				5D3411E0D7C604E2ECE71C76 /* Config.swift */,
+				52671759292F5672CFDCED34 /* Envio.swift */,
+				5C3323AD1DE025437E9BA0B0 /* Info.plist */,
+				81350ED9E59F94C615732F51 /* InfoPlist.strings */,
+				B20065E73BB4E6EFDFAA8DBC /* Microfone.swift */,
+				03CC14BF52FDA2BC77CDF296 /* Localizable.strings */,
+			);
+			path = Relogio;
+			sourceTree = "<group>";
+		};
+		63162B3AAB2BDFDA0B45A035 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FFE0C906D77162E75588A0D6 /* MicRelogio.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BC1D615ABCAB9CCD3D8C83F7 = {
+			isa = PBXGroup;
+			children = (
+				5AD31B364A8EFF4E82621973 /* Relogio */,
+				63162B3AAB2BDFDA0B45A035 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		329C7456E7F5AA2E80A5A52F /* MicRelogio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B8D9273C9EF64C7266B55B2 /* Build configuration list for PBXNativeTarget "MicRelogio" */;
+			buildPhases = (
+				E6C0176701B7B6CBB357B81B /* Sources */,
+				40914D8678D8CFCA336C26D6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MicRelogio;
+			packageProductDependencies = (
+			);
+			productName = MicRelogio;
+			productReference = FFE0C906D77162E75588A0D6 /* MicRelogio.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		478F9992F05BE58B4F208E22 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					329C7456E7F5AA2E80A5A52F = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C1A53F50FA64A22EA1D44C25 /* Build configuration list for PBXProject "MicRelogio" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				pt,
+			);
+			mainGroup = BC1D615ABCAB9CCD3D8C83F7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 63162B3AAB2BDFDA0B45A035 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				329C7456E7F5AA2E80A5A52F /* MicRelogio */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		40914D8678D8CFCA336C26D6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				385B01144BCE9F2635AD2B58 /* Assets.xcassets in Resources */,
+				8CBE62DE6DCA56D01F1D5D67 /* InfoPlist.strings in Resources */,
+				8E094F0FC769603984C9FDDA /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E6C0176701B7B6CBB357B81B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				864A4C0D49D730E7D254502E /* App.swift in Sources */,
+				6A6E913DA8677F844455ED9C /* Config.swift in Sources */,
+				0DCAD745F4D579DF2ACCF502 /* Envio.swift in Sources */,
+				0E7D48AA1175F2D22F240E47 /* Microfone.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		03CC14BF52FDA2BC77CDF296 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				3DB01CAE7E0507FD0FEA752C /* en */,
+				3897DD393A84B0738CEE29F8 /* pt */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		3A16BBB094C1EE2EA32FD98F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Relogio/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.pulso;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		C8D61025DBF8A3264CFBB8B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = Relogio/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.pulso;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		D06760D81F578B54B91C8DC9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 0.3;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		F588AAE106614122019E36E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 0.3;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8B8D9273C9EF64C7266B55B2 /* Build configuration list for PBXNativeTarget "MicRelogio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C8D61025DBF8A3264CFBB8B2 /* Debug */,
+				3A16BBB094C1EE2EA32FD98F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C1A53F50FA64A22EA1D44C25 /* Build configuration list for PBXProject "MicRelogio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F588AAE106614122019E36E0 /* Debug */,
+				D06760D81F578B54B91C8DC9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 478F9992F05BE58B4F208E22 /* Project object */;
+}

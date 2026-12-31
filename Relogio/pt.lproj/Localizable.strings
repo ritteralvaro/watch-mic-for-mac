@@ -1,0 +1,12 @@
+"Off: tap to turn on" = "Desligado: toque para ligar";
+"Muted: tap to talk" = "Mudo: toque para falar";
+"Looking for your Mac" = "Procurando o Mac";
+"Your Mac is listening: tap to mute" = "O Mac está ouvindo: toque para ficar mudo";
+"Ready: listens when your Mac needs it" = "Pronto: ouve quando o Mac usar";
+"Stopped: on the Mac, allow system audio recording." = "Parado: no Mac, permita a gravação do áudio do sistema.";
+"To talk over your Mac, speak close to the watch." = "Para falar por cima do Mac, fale perto do relógio.";
+"Allow the microphone in Settings, Privacy." = "Libere o microfone em Ajustes, Privacidade.";
+"Audio stopped. Tap to turn it on again." = "O áudio parou. Toque para ligar de novo.";
+"Echo filter" = "Filtro de eco";
+"Turn off" = "Desligar";
+"Did not turn on: %@" = "Não ligou: %@";
