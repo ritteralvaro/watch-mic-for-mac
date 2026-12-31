@@ -18,6 +18,7 @@ final class Microfone: ObservableObject {
     private static let esperaMaxima = 300.0
     private var ociosoDesde = Date()
     private var vigia: Timer?
+    private var renovacao: Timer?
     private var estado = "ativo"
 
     private func vigiarOcio() {
@@ -89,12 +90,27 @@ final class Microfone: ObservableObject {
             try s.setCategory(.playAndRecord, mode: .default)
             try s.setActive(true)
             try capturar()
+            transmitir()
             ligado = true
             vigiarOcio()
             observar()
         } catch {
             aviso = String(localized: "Did not turn on: \(error.localizedDescription)")
             self.envio = nil
+        }
+    }
+
+    /// Avisa o watchOS que o app está em transmissão: sem isso ele nega o Wi-Fi direto. E precisa repetir: medido no
+    /// watchOS 27.4, a conexão direta cai aos 35 s com o microfone ainda ligado.
+    private func transmitir() {
+        renovacao?.invalidate()
+        renovar()
+        renovacao = Timer.scheduledTimer(withTimeInterval: 20, repeats: true) { [weak self] _ in self?.renovar() }
+    }
+
+    private func renovar() {
+        AVAudioSession.sharedInstance().activate(options: []) { [weak envio] ok, erro in
+            if !ok { envio?.anotar("transmissão negada: \(erro?.localizedDescription ?? "sem motivo")") }
         }
     }
 
@@ -165,6 +181,7 @@ final class Microfone: ObservableObject {
         desligadoPorMim = porMim
         if porMim { envio?.anotar("desligado no relógio") }
         vigia?.invalidate()
+        renovacao?.invalidate()
         observadores.forEach(NotificationCenter.default.removeObserver)
         observadores = []
         motor.inputNode.removeTap(onBus: 0)

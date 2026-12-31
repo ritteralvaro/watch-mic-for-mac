@@ -1,8 +1,8 @@
 import CryptoKit
 import Foundation
 
-/// Manda PCM 16 bits, 16 kHz, mono em POSTs curtos. HTTP comum de propósito:
-/// WebSocket e Network.framework são restritos no watchOS (TN3135).
+/// Manda PCM 16 bits, 16 kHz, mono em POSTs curtos. Começa pelo URLSession, que funciona sempre, e passa para o Wi-Fi
+/// direto assim que ele responde. Se o direto falha, volta na hora e tenta de novo depois.
 final class Envio {
     static let taxa = 16_000
 
@@ -48,6 +48,11 @@ final class Envio {
 
     private let fila = DispatchQueue(label: "envio")
     private let sessao: URLSession
+    private lazy var direto = Direto(fila: fila)
+    private var peloDireto = false
+    private var testando = false
+    /// Para comparar os dois caminhos: abrir o app com `-rota antiga`.
+    private let soAntiga = UserDefaults.standard.string(forKey: "rota") == "antiga"
     private let chave = SymmetricKey(data: Data(base64Encoded: Config.chave)!)
     private let id = String(UUID().uuidString.prefix(8))
     private var espera: [Bloco] = []
@@ -72,7 +77,53 @@ final class Envio {
     }
 
     /// Sem isto o pedido preso no Mac se renova para sempre, e o envio antigo segue vivo ao lado do novo.
-    func encerrar() { fila.async { self.encerrado = true } }
+    func encerrar() { fila.async { self.encerrado = true; self.peloDireto = false; self.direto.fechar() } }
+
+    /// Um pedido ao Mac pelo caminho que estiver valendo. A resposta volta na fila, com o caminho usado.
+    private func pedir(_ url: URL, corpo: Data? = nil, prazo: Double, _ fim: @escaping (Data?, Int, String?, Bool) -> Void) {
+        if peloDireto {
+            return direto.pedir(url, corpo: corpo, prazo: corpo == nil ? prazo : 1.5) { dados, codigo, erro in
+                if let erro { self.largarDireto(erro) }
+                fim(dados, codigo, erro, true)
+            }
+        }
+        var pedido = URLRequest(url: url)
+        pedido.timeoutInterval = prazo
+        if let corpo {
+            pedido.httpMethod = "POST"
+            pedido.httpBody = corpo
+            pedido.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
+        }
+        sessao.dataTask(with: pedido) { dados, resposta, erro in
+            let e = (erro as NSError?).map { "\($0.domain) \($0.code)" }
+            self.fila.async { fim(dados, (resposta as? HTTPURLResponse)?.statusCode ?? 0, e, false) }
+        }.resume()
+    }
+
+    private func largarDireto(_ motivo: String) {
+        guard peloDireto else { return }
+        peloDireto = false
+        direto.fechar()
+        eventos.append("rota: pelo iPhone (\(motivo))")
+        fila.asyncAfter(deadline: .now() + 5) { self.testarDireto() }
+    }
+
+    private func testarDireto(_ vez: Int = 1) {
+        guard !soAntiga, !encerrado, !peloDireto, !testando, let base else { return }
+        testando = true
+        direto.pedir(base.appendingPathComponent("ping"), corpo: nil, prazo: 4) { _, codigo, erro in
+            self.testando = false
+            guard !self.encerrado else { return }
+            if codigo == 200, self.base == base {
+                self.peloDireto = true
+                self.eventos.append("rota: Wi-Fi direto")
+                self.despachar()
+            } else {
+                if vez == 1 { self.eventos.append("rota: direto não respondeu (\(erro ?? "HTTP \(codigo)"))") }
+                self.fila.asyncAfter(deadline: .now() + (vez < 4 ? 2 : 15)) { self.testarDireto(vez + 1) }
+            }
+        }
+    }
 
     func receber(_ pcm: Data) {
         let agora = Date().timeIntervalSince1970 * 1000
@@ -131,22 +182,21 @@ final class Envio {
         guard !encerrado, !perguntando, let base,
               let url = URL(string: "uso?atual=\(emUso ? 1 : 0)", relativeTo: base) else { return }
         perguntando = true
-        var pedido = URLRequest(url: url)
-        pedido.timeoutInterval = 30
-        sessao.dataTask(with: pedido) { dados, _, erro in
-            self.fila.async {
-                self.perguntando = false
-                if erro == nil, let dados {
-                    self.obedecer(dados)
-                    self.perguntar()
-                } else {
-                    // Rede caiu: para de mandar, mas o mudo fica. Só o Mac dizendo "0" tira.
-                    self.emUso = false
-                    self.atualizar()
-                    self.procurar()
-                }
+        pedir(url, prazo: 30) { dados, codigo, erro, foiDireto in
+            self.perguntando = false
+            if erro == nil, codigo == 200, let dados {
+                self.obedecer(dados)
+                self.perguntar()
+            } else if foiDireto {
+                // Só este caminho caiu: pergunta pelo outro, sem parar a voz.
+                self.perguntar()
+            } else {
+                // Rede caiu: para de mandar, mas o mudo fica. Só o Mac dizendo "0" tira.
+                self.emUso = false
+                self.atualizar()
+                self.procurar()
             }
-        }.resume()
+        }
     }
 
     /// Na pausa o Wi-Fi do relógio cochila e a resposta presa no Mac chega segundos depois.
@@ -157,12 +207,10 @@ final class Envio {
             self.bater()
             guard !self.transmitindo, !self.batendo, let base = self.base else { return }
             self.batendo = true
-            self.sessao.dataTask(with: base.appendingPathComponent("agora")) { dados, _, erro in
-                self.fila.async {
-                    self.batendo = false
-                    if erro == nil, let dados, dados.first == UInt8(ascii: "1") || self.situacao.semFiltro != String(decoding: dados, as: UTF8.self).hasSuffix("semfiltro") { self.obedecer(dados) }
-                }
-            }.resume()
+            self.pedir(base.appendingPathComponent("agora"), prazo: 5) { dados, _, erro, _ in
+                self.batendo = false
+                if erro == nil, let dados, dados.first == UInt8(ascii: "1") || self.situacao.semFiltro != String(decoding: dados, as: UTF8.self).hasSuffix("semfiltro") { self.obedecer(dados) }
+            }
         }
     }
 
@@ -177,6 +225,7 @@ final class Envio {
         guard !encerrado, !procurando else { return }
         procurando = true
         base = nil
+        peloDireto = false
         // Todos ao mesmo tempo e fica o primeiro que responder: um endereço morto não segura os outros.
         let guardados = UserDefaults.standard.stringArray(forKey: "enderecos") ?? []
         let todos = Array(Set(guardados + Config.enderecos)).compactMap(URL.init(string:))
@@ -207,6 +256,7 @@ final class Envio {
                 self.publicar()
                 self.despachar()
                 self.perguntar()
+                self.testarDireto()
             }
         }
     }
@@ -270,36 +320,31 @@ final class Envio {
         claro.append(json)
         lote.forEach { claro.append($0.pcm) }
         if let ultimo = lote.last { enviadoAte = ultimo.inicio + ultimo.pcm.count / 2 }
-        guard let corpo = try? AES.GCM.seal(claro, using: chave).combined else { return }
-
-        var pedido = URLRequest(url: base.appendingPathComponent("audio"))
-        pedido.httpMethod = "POST"
-        pedido.httpBody = corpo
-        pedido.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
         noAr += 1
-        sessao.dataTask(with: pedido) { _, resposta, erro in
-            self.fila.async {
-                self.noAr -= 1
-                if erro == nil, (resposta as? HTTPURLResponse)?.statusCode == 204 {
-                    self.falhasSeguidas = 0
-                    self.situacao.conectado = true
-                    if let t = lote.last?.capturadoEm {
-                        self.situacao.atrasoMs = Int(Date().timeIntervalSince1970 * 1000 - t)
-                    }
-                } else {
-                    self.eventos.insert(contentsOf: anotados, at: 0)
-                    self.situacao.falhas += 1
-                    self.falhasSeguidas += 1
-                    let e = erro as NSError?
-                    self.situacao.erro = e.map { "\($0.domain) \($0.code)" }
-                        ?? "HTTP \((resposta as? HTTPURLResponse)?.statusCode ?? 0)"
-                    self.eventos.append("falha: \(self.situacao.erro)")
-                    if self.falhasSeguidas >= 2 { self.procurar() }
-                }
-                self.publicar()
-                self.despachar()
+        mandar(claro, lote.last?.capturadoEm, anotados, base)
+    }
+
+    /// Cifra na hora de mandar: o Mac recusa pacote repetido, e o que falhou no Wi-Fi direto vai de novo pelo outro caminho.
+    private func mandar(_ claro: Data, _ capturadoEm: Double?, _ anotados: [String], _ base: URL) {
+        guard let corpo = try? AES.GCM.seal(claro, using: chave).combined else { noAr -= 1; return }
+        pedir(base.appendingPathComponent("audio"), corpo: corpo, prazo: 5) { _, codigo, erro, foiDireto in
+            if foiDireto, erro != nil { return self.mandar(claro, capturadoEm, anotados, base) }
+            self.noAr -= 1
+            if erro == nil, codigo == 204 {
+                self.falhasSeguidas = 0
+                self.situacao.conectado = true
+                if let t = capturadoEm { self.situacao.atrasoMs = Int(Date().timeIntervalSince1970 * 1000 - t) }
+            } else {
+                self.eventos.insert(contentsOf: anotados, at: 0)
+                self.situacao.falhas += 1
+                self.falhasSeguidas += 1
+                self.situacao.erro = erro ?? "HTTP \(codigo)"
+                self.eventos.append("falha: \(self.situacao.erro)")
+                if self.falhasSeguidas >= 2 { self.procurar() }
             }
-        }.resume()
+            self.publicar()
+            self.despachar()
+        }
     }
 
     private func publicar() {

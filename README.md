@@ -46,7 +46,7 @@ So the first use after a break takes a while. After that it is quick.
 
 ## Privacy and safety
 
-- Your voice goes straight from the watch to your Mac over your Wi-Fi. There is no server and no account, and nothing is recorded.
+- Your voice goes straight from the watch to your Mac over your Wi-Fi. If the watch cannot reach the Mac directly, watchOS relays it through your iPhone, still encrypted. There is no server and no account, and nothing is recorded.
 - Each packet is encrypted with AES-GCM. The key is made on your Mac when you install, and is only on your Mac and your watch. Packets that are old or sent twice are refused.
 - Someone on the same Wi-Fi can see your Mac's local address and whether an app is using the watch microphone, but not what you say.
 - The echo filter needs the macOS permission to record system audio. It only looks at how loud the Mac plays.
@@ -55,7 +55,7 @@ So the first use after a break takes a while. After that it is quick.
 
 | Folder | What is in it |
 |---|---|
-| `Relogio` | The watch app. It sends 16 kHz audio in short HTTP requests, because watchOS restricts sockets |
+| `Relogio` | The watch app. It sends 16 kHz audio in short HTTP requests, over its own Wi-Fi connection when watchOS allows it and through `URLSession` otherwise |
 | `Mac` | The receiver. It runs in the background, puts the audio in order, filters echo and opens the watch app |
 | `Driver` | The virtual microphone, an audio driver in one C file |
 | `Teste` | Tests. `Teste/tudo.sh` runs all that need no watch |

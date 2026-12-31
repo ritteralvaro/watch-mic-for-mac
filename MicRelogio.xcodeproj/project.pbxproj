@@ -14,6 +14,7 @@
 		864A4C0D49D730E7D254502E /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0CE11127F1272E652635C10 /* App.swift */; };
 		8CBE62DE6DCA56D01F1D5D67 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 81350ED9E59F94C615732F51 /* InfoPlist.strings */; };
 		8E094F0FC769603984C9FDDA /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 03CC14BF52FDA2BC77CDF296 /* Localizable.strings */; };
+		B22F05BE6334AD65521CB131 /* Direto.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FE0C61D494467CFBD428B7 /* Direto.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +27,7 @@
 		B0CE11127F1272E652635C10 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		B20065E73BB4E6EFDFAA8DBC /* Microfone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Microfone.swift; sourceTree = "<group>"; };
 		D7F4F5FE704CF0570E5E1E86 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D9FE0C61D494467CFBD428B7 /* Direto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Direto.swift; sourceTree = "<group>"; };
 		FFE0C906D77162E75588A0D6 /* MicRelogio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MicRelogio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -36,6 +38,7 @@
 				B0CE11127F1272E652635C10 /* App.swift */,
 				D7F4F5FE704CF0570E5E1E86 /* Assets.xcassets */,
 				5D3411E0D7C604E2ECE71C76 /* Config.swift */,
+				D9FE0C61D494467CFBD428B7 /* Direto.swift */,
 				52671759292F5672CFDCED34 /* Envio.swift */,
 				5C3323AD1DE025437E9BA0B0 /* Info.plist */,
 				81350ED9E59F94C615732F51 /* InfoPlist.strings */,
@@ -136,6 +139,7 @@
 			files = (
 				864A4C0D49D730E7D254502E /* App.swift in Sources */,
 				6A6E913DA8677F844455ED9C /* Config.swift in Sources */,
+				B22F05BE6334AD65521CB131 /* Direto.swift in Sources */,
 				0DCAD745F4D579DF2ACCF502 /* Envio.swift in Sources */,
 				0E7D48AA1175F2D22F240E47 /* Microfone.swift in Sources */,
 			);
