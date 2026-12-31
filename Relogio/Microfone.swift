@@ -28,7 +28,8 @@ final class Microfone: ObservableObject {
         vigia?.invalidate()
         vigia = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
             guard let self else { return }
-            if self.situacao.emUso { self.ociosoDesde = Date() }
+            // Carregando não desliga: fora do pulso o relógio se bloqueia, e bloqueado o Mac não consegue abrir o app de novo.
+            if self.situacao.emUso || self.carregando { self.ociosoDesde = Date() }
             // Com o app na tela não desliga: a volta depende de ele aparecer de novo.
             guard self.estado != "ativo", Date().timeIntervalSince(self.ociosoDesde) > Self.esperaMaxima else { return }
             self.envio?.anotar("5 min sem uso, desliguei o microfone")

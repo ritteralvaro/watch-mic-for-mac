@@ -12,7 +12,7 @@ Pick **Apple Watch** as the microphone in any Mac app. When the app starts to li
 - **Keeps the start of your sentence.** While Watch Mic is open it holds the last 3 seconds on the watch, and sends the part from when the app opened the microphone.
 - **Mute with one tap** on the watch. What you say while muted never leaves the watch.
 - **Echo filter** (optional). When your Mac plays through speakers or a TV, only a voice close to the watch gets through, so you can talk over it. Assistants do not hear themselves.
-- **Saves battery.** After 5 minutes without use the microphone turns off. The next app that needs it wakes it up.
+- **Saves battery.** After 5 minutes without use the microphone turns off. The next app that needs it wakes it up. While the watch charges it stays on, because a watch off your wrist locks itself, and a locked watch cannot be woken up from the Mac.
 
 ## What you need
 

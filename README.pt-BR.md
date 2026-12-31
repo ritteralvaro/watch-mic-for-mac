@@ -12,7 +12,7 @@ Escolha **Apple Watch** como microfone em qualquer app do Mac. Quando o app come
 - **Não perde o começo da frase.** Com o Watch Mic aberto, os últimos 3 segundos ficam guardados no relógio, e ele manda a parte desde que o app abriu o microfone.
 - **Mudo com um toque** no relógio. O que você fala no mudo nunca sai dele.
 - **Filtro de eco** (opcional). Quando o Mac toca em caixa de som ou TV, só passa a voz perto do relógio, então você pode falar por cima. O assistente não ouve a si mesmo.
-- **Economiza bateria.** Depois de 5 minutos sem uso o microfone desliga. O próximo app que precisar acorda ele de novo.
+- **Economiza bateria.** Depois de 5 minutos sem uso o microfone desliga. O próximo app que precisar acorda ele de novo. Enquanto o relógio carrega ele fica ligado, porque fora do pulso o relógio se bloqueia, e bloqueado o Mac não consegue acordar o microfone.
 
 ## O que você precisa
 
