@@ -50,6 +50,10 @@ final class Envio {
     private let sessao: URLSession
     private lazy var direto = Direto(fila: fila)
     private var peloDireto = false
+    /// Fora do carregador o Wi-Fi do relógio vai e vem, e cada troca de caminho deixa segundos mudos. Medido no
+    /// watchOS 27.4, na bateria: 13 trocas e 5 quedas em 8 min com o relógio no pulso, e uns 10 s de direto em 10 min com
+    /// ele parado ao lado do Mac. Por isso o direto só vale carregando.
+    private var carregando = false
     private var testando = false
     /// Para comparar os dois caminhos: abrir o app com `-rota antiga`.
     private let soAntiga = UserDefaults.standard.string(forKey: "rota") == "antiga"
@@ -100,6 +104,16 @@ final class Envio {
         }.resume()
     }
 
+    /// Troca assim que sai do carregador, antes de o Wi-Fi sumir: esperar a falha custaria 1,5 s de voz.
+    func carregador(_ ligado: Bool) {
+        fila.async {
+            guard self.carregando != ligado else { return }
+            self.carregando = ligado
+            self.eventos.append(ligado ? "carregando" : "na bateria")
+            if ligado { self.testarDireto() } else { self.largarDireto("na bateria") }
+        }
+    }
+
     private func largarDireto(_ motivo: String) {
         guard peloDireto else { return }
         peloDireto = false
@@ -109,12 +123,12 @@ final class Envio {
     }
 
     private func testarDireto(_ vez: Int = 1) {
-        guard !soAntiga, !encerrado, !peloDireto, !testando, let base else { return }
+        guard carregando, !soAntiga, !encerrado, !peloDireto, !testando, let base else { return }
         testando = true
         direto.pedir(base.appendingPathComponent("ping"), corpo: nil, prazo: 4) { _, codigo, erro in
             self.testando = false
             guard !self.encerrado else { return }
-            if codigo == 200, self.base == base {
+            if codigo == 200, self.base == base, self.carregando {
                 self.peloDireto = true
                 self.eventos.append("rota: Wi-Fi direto")
                 self.despachar()

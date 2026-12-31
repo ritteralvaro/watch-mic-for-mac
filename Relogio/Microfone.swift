@@ -19,6 +19,8 @@ final class Microfone: ObservableObject {
     private var ociosoDesde = Date()
     private var vigia: Timer?
     private var renovacao: Timer?
+    private var tomada: Timer?
+    private var carregando = false
     private var estado = "ativo"
 
     private func vigiarOcio() {
@@ -104,11 +106,24 @@ final class Microfone: ObservableObject {
     /// watchOS 27.4, a conexão direta cai aos 35 s com o microfone ainda ligado.
     private func transmitir() {
         renovacao?.invalidate()
-        renovar()
+        tomada?.invalidate()
+        carregando = false
+        olharTomada()
+        // O watchOS não avisa quando o relógio sai do carregador.
+        tomada = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.olharTomada() }
         renovacao = Timer.scheduledTimer(withTimeInterval: 20, repeats: true) { [weak self] _ in self?.renovar() }
     }
 
+    private func olharTomada() {
+        let agora = [.charging, .full].contains(WKInterfaceDevice.current().batteryState)
+        guard agora != carregando else { return }
+        carregando = agora
+        renovar()
+        envio?.carregador(agora)
+    }
+
     private func renovar() {
+        guard carregando else { return }
         AVAudioSession.sharedInstance().activate(options: []) { [weak envio] ok, erro in
             if !ok { envio?.anotar("transmissão negada: \(erro?.localizedDescription ?? "sem motivo")") }
         }
@@ -182,6 +197,7 @@ final class Microfone: ObservableObject {
         if porMim { envio?.anotar("desligado no relógio") }
         vigia?.invalidate()
         renovacao?.invalidate()
+        tomada?.invalidate()
         observadores.forEach(NotificationCenter.default.removeObserver)
         observadores = []
         motor.inputNode.removeTap(onBus: 0)
