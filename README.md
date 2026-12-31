@@ -1,5 +1,5 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Pulso icon: a watch with a microphone on its screen"></p>
-<h1 align="center">Pulso</h1>
+<p align="center"><img src="docs/icon.png" width="128" alt="Watch Mic icon: a watch with a microphone on its screen"></p>
+<h1 align="center">Watch Mic for Mac</h1>
 <p align="center"><b>Your Apple Watch as your Mac's microphone.</b><br>Like Continuity Camera, but for your voice.</p>
 <p align="center"><a href="README.pt-BR.md">Português</a></p>
 
@@ -7,9 +7,9 @@ Pick **Apple Watch** as the microphone in any Mac app. When the app starts to li
 
 ## What it does
 
-- **Nothing to press.** The Mac opens Pulso on the watch the moment an app uses the microphone.
+- **Nothing to press.** The Mac opens Watch Mic on the watch the moment an app uses the microphone.
 - **Works everywhere.** It is a normal microphone in Sound settings, so every app can use it.
-- **Keeps the start of your sentence.** While Pulso is open it holds the last 3 seconds on the watch, and sends the part from when the app opened the microphone.
+- **Keeps the start of your sentence.** While Watch Mic is open it holds the last 3 seconds on the watch, and sends the part from when the app opened the microphone.
 - **Mute with one tap** on the watch. What you say while muted never leaves the watch.
 - **Echo filter** (optional). When your Mac plays through speakers or a TV, only a voice close to the watch gets through, so you can talk over it. Assistants do not hear themselves.
 - **Saves battery.** After 5 minutes without use the microphone turns off. The next app that needs it wakes it up.
@@ -20,17 +20,17 @@ Pick **Apple Watch** as the microphone in any Mac app. When the app starts to li
 - [Xcode](https://apps.apple.com/app/xcode/id497799835) with your Apple Account under Settings > Accounts. A free account works, but Apple makes its apps stop after 7 days, and then you run the installer again
 - [Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device) on the watch
 
-There is no App Store version. Apple does not let a closed watch app turn on the microphone, so Pulso uses Xcode's developer connection to open it.
+There is no App Store version. Apple does not let a closed watch app turn on the microphone, so Watch Mic uses Xcode's developer connection to open it.
 
 ## Install
 
 ```sh
-git clone https://github.com/ritteralvaro/pulso.git
-cd pulso
+git clone https://github.com/ritteralvaro/watch-mic-for-mac.git
+cd watch-mic-for-mac
 ./install.sh
 ```
 
-The Mac asks for your password once, to add the microphone. Then open Pulso on the watch, allow the microphone, and choose **Apple Watch** as the microphone in your app. To update, run `git pull` and `./install.sh` again. To remove it, run `./uninstall.sh`.
+The Mac asks for your password once, to add the microphone. Then open Watch Mic on the watch, allow the microphone, and choose **Apple Watch** as the microphone in your app. To update, run `git pull` and `./install.sh` again. To remove it, run `./uninstall.sh`.
 
 ## How fast it is
 
@@ -39,8 +39,8 @@ Measured in two days of real use, on an Apple Watch SE 3 and a MacBook Air:
 | | Typical | Slow (1 in 10) |
 |---|---|---|
 | Voice from the watch to the Mac | 0.05 s, plus a 0.25 s buffer | 0.09 s, plus the buffer |
-| First words after an app opens the microphone, Pulso already open | 0.8 s | 1.8 s |
-| Opening Pulso when it is closed | 11 s | 20 s |
+| First words after an app opens the microphone, Watch Mic already open | 0.8 s | 1.8 s |
+| Opening Watch Mic when it is closed | 11 s | 20 s |
 
 So the first use after a break takes a while. After that it is quick.
 
@@ -69,4 +69,4 @@ The code, its comments and the log (`~/Library/Logs/MicRelogio.log`) are in Port
 
 ## License
 
-[MIT](LICENSE). Pulso is not made or endorsed by Apple. Apple Watch, Mac and Continuity Camera are trademarks of Apple Inc.
+[MIT](LICENSE). Watch Mic is not made or endorsed by Apple. Apple Watch, Mac and Continuity Camera are trademarks of Apple Inc.

@@ -17,13 +17,13 @@ targets:
         excludes: ["*.sh"]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.pulso
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.watchmic
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "4"
     info:
       path: Relogio/Info.plist
       properties:
-        CFBundleDisplayName: Pulso
+        CFBundleDisplayName: Watch Mic
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         WKApplication: true

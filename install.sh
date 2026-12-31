@@ -12,4 +12,4 @@ echo "2/3 App on the watch"
 Relogio/instalar.sh
 echo "3/3 Receiver on this Mac"
 Mac/instalar.sh
-echo "Done. Open Pulso once on the watch and allow the microphone. Then pick \"Apple Watch\" as the microphone in any app."
+echo "Done. Open Watch Mic once on the watch and allow the microphone. Then pick \"Apple Watch\" as the microphone in any app."

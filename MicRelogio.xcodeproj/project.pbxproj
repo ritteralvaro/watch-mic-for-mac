@@ -161,7 +161,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = Relogio/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = io.github.pulso;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.watchmic;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
@@ -173,7 +173,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = Relogio/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = io.github.pulso;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.watchmic;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;

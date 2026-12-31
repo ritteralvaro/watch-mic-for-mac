@@ -8,4 +8,4 @@ codesign --verify --strict "$O"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 ditto --noextattr --norsrc "$O" "$T/MicRelogio.driver"
 codesign --verify --strict "$T/MicRelogio.driver"
-osascript -e "do shell script \"rm -rf '$D' && cp -R '$T/MicRelogio.driver' '$D' && chown -R root:wheel '$D' && chmod -R go-w '$D' && killall coreaudiod\" with prompt \"Pulso adds the Apple Watch microphone to this Mac. Sound stops for a moment.\" with administrator privileges"
+osascript -e "do shell script \"rm -rf '$D' && cp -R '$T/MicRelogio.driver' '$D' && chown -R root:wheel '$D' && chmod -R go-w '$D' && killall coreaudiod\" with prompt \"Watch Mic adds the Apple Watch microphone to this Mac. Sound stops for a moment.\" with administrator privileges"

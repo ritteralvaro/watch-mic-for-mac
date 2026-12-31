@@ -3,7 +3,7 @@
 <plist version="1.0"><dict>
 <key>CFBundleDevelopmentRegion</key><string>pt-BR</string>
 <key>CFBundleExecutable</key><string>MicRelogio</string>
-<key>CFBundleIdentifier</key><string>io.github.pulso.driver</string>
+<key>CFBundleIdentifier</key><string>io.github.watchmic.driver</string>
 <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 <key>CFBundleName</key><string>MicRelogio</string>
 <key>CFBundlePackageType</key><string>BNDL</string>

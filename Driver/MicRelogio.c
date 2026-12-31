@@ -46,7 +46,7 @@ static OSStatus ler(AudioObjectID o, const AudioObjectPropertyAddress *a, UInt32
         case kAudioObjectPropertyBaseClass: DEVOLVE(AudioClassID, kAudioObjectClassID);
         case kAudioObjectPropertyClass: DEVOLVE(AudioClassID, kAudioPlugInClassID);
         case kAudioObjectPropertyOwner: DEVOLVE(AudioObjectID, kAudioObjectUnknown);
-        case kAudioObjectPropertyManufacturer: DEVOLVE_TEXTO("Pulso");
+        case kAudioObjectPropertyManufacturer: DEVOLVE_TEXTO("Watch Mic");
         case kAudioObjectPropertyOwnedObjects:
         case kAudioPlugInPropertyDeviceList: DEVOLVE_LISTA(AudioObjectID, 2, kMic, kFeed);
         case kAudioPlugInPropertyBoxList: *usado = 0; return 0;
@@ -71,7 +71,7 @@ static OSStatus ler(AudioObjectID o, const AudioObjectPropertyAddress *a, UInt32
         case kAudioObjectPropertyClass: DEVOLVE(AudioClassID, kAudioDeviceClassID);
         case kAudioObjectPropertyOwner: DEVOLVE(AudioObjectID, kAudioObjectPlugInObject);
         case kAudioObjectPropertyName: DEVOLVE_TEXTO(mic ? "Apple Watch" : "Apple Watch (interno)");
-        case kAudioObjectPropertyManufacturer: DEVOLVE_TEXTO("Pulso");
+        case kAudioObjectPropertyManufacturer: DEVOLVE_TEXTO("Watch Mic");
         case kAudioObjectPropertyOwnedObjects:
         case kAudioDevicePropertyStreams: DEVOLVE_LISTA(AudioObjectID, temFluxo ? 1 : 0, mic ? kMicStream : kFeedStream);
         case kAudioObjectPropertyControlList: *usado = 0; return 0;
