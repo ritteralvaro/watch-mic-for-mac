@@ -186,6 +186,18 @@ let fila = DispatchQueue(label: "receptor")
 var atrasos: [Double] = []
 var ultimoEstado = ""
 
+/// Só com `defaults write <id do receptor> diagnostico -bool true`: por que cada bloco atrasou. Não guarda voz.
+/// "tudo parado" é o rádio que sumiu; "só este" é um pacote preso enquanto os outros passavam.
+let diagnostico = UserDefaults.standard.bool(forKey: "diagnostico")
+var chegouAntes = 0.0
+func diagnosticar(inicio: Int, bytes: Int, t: Double, de c: NWConnection) {
+    let agora = Date().timeIntervalSince1970 * 1000
+    defer { chegouAntes = agora }
+    guard diagnostico, agora - t > 400 else { return }
+    let vao = agora - chegouAntes
+    diz("DIAG atraso \(Int(agora - t)) ms | vão desde o último \(Int(vao)) ms | \(vao > (agora - t) * 0.6 ? "tudo parado" : "só este") | bloco \(bytes / 32) ms | \(c.endpoint)")
+}
+
 /// Algum programa do Mac está com o microfone Apple Watch aberto? O relógio espera a resposta mudar.
 var usando = false
 var abriuEm = Date.distantPast
@@ -394,7 +406,7 @@ func inedito(_ nonce: Data, em t: Double) -> Bool {
     return true
 }
 
-func atender(_ metodo: String, _ caminho: String, _ corpo: Data) -> (Int, String) {
+func atender(_ metodo: String, _ caminho: String, _ corpo: Data, de conexao: NWConnection) -> (Int, String) {
     // O relógio guarda os endereços que voltam aqui, para achar o Mac quando o IP mudar.
     if caminho == "/ping" {
         return (200, ([String(Int(Date().timeIntervalSince1970 * 1000))] + meusEnderecos()).joined(separator: " "))
@@ -420,6 +432,7 @@ func atender(_ metodo: String, _ caminho: String, _ corpo: Data) -> (Int, String
             diz(String(format: "primeira voz em %.2f s, a partir de %.2f s antes de abrirem", Date().timeIntervalSince(abriuEm), comeco))
         }
         atrasos.append(Date().timeIntervalSince1970 * 1000 - t)
+        diagnosticar(inicio: i, bytes: pcm.count, t: t, de: conexao)
     }
     ultimoEstado = "falhas \(c["falhas"] ?? 0) | app \(c["app"] ?? "") | bateria \(c["bat"] ?? -1)%"
     for e in c["ev"] as? [String] ?? [] {
@@ -443,7 +456,7 @@ func ler(_ c: NWConnection, _ resto: Data) {
             esperando.append((c, pedido[1].hasSuffix("=1"), Date().addingTimeInterval(20)))
             conferirUso()
         } else {
-            let (codigo, texto) = atender(String(pedido[0]), String(pedido[1]), corpo)
+            let (codigo, texto) = atender(String(pedido[0]), String(pedido[1]), corpo, de: c)
             if codigo >= 400 { diz("recusado: \(codigo) \(pedido[1])") }
             responder(c, codigo, texto)
         }
@@ -467,6 +480,7 @@ rede.allowLocalEndpointReuse = true
 let ouvinte = try NWListener(using: rede, on: porta)
 ouvinte.newConnectionHandler = { c in
     c.start(queue: fila)
+    if diagnostico { diz("DIAG conexão de \(c.endpoint)") }
     ler(c, Data())
 }
 ouvinte.stateUpdateHandler = { e in
